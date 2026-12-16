@@ -1,0 +1,24 @@
+<%- include("partials/header") %>
+
+<h1>New Workout</h1>
+
+<% if (errorMsg !== "") { %>
+    <p class="error"><%= errorMsg %></p>
+<% } %>
+
+<form action="/workouts/create" method="post">
+    <fieldset>
+        <label>Name: <input type="text" name="name" required></label>
+        <br>
+        <br>
+        <strong>Description (optional):</strong>
+        <br>
+        <textarea rows="4" cols="50" name="description"></textarea>
+    </fieldset>
+    <br>
+    <input type="submit" value="Create workout">
+</form>
+<br>
+<a href="/workouts">Back</a>
+
+<%- include("partials/footer") %>

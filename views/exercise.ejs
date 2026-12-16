@@ -1,0 +1,58 @@
+<%- include("partials/header") %>
+
+<% if (errorMsg !== "") { %>
+    <p class="error"><%= errorMsg %></p>
+<% } %>
+
+<% if (message !== "") { %>
+    <p class="message"><%= message %></p>
+<% } %>
+
+<% if (exercise) { %>
+    <h1><%= exercise.name %></h1>
+
+    <img src="<%= exercise.gifUrl %>" alt="<%= exercise.name %>" width="300">
+
+    <p>Body part: <%= exercise.bodyPart %></p>
+    <p>Target muscle: <%= exercise.target %></p>
+    <p>Equipment: <%= exercise.equipment %></p>
+    <% if (exercise.secondaryMuscles && exercise.secondaryMuscles.length > 0) { %>
+        <p>Secondary muscles: <%= exercise.secondaryMuscles.join(", ") %></p>
+    <% } %>
+
+    <% if (workouts.length === 0) { %>
+        <p><a href="/workouts/new">Make a workout</a> first to save this exercise.</p>
+    <% } else { %>
+        <form action="/workouts/addExercise" method="post">
+            <input type="hidden" name="exerciseId" value="<%= exercise.id %>">
+            <input type="hidden" name="name" value="<%= exercise.name %>">
+            <input type="hidden" name="bodyPart" value="<%= exercise.bodyPart %>">
+            <input type="hidden" name="target" value="<%= exercise.target %>">
+            <input type="hidden" name="equipment" value="<%= exercise.equipment %>">
+            <input type="hidden" name="gifUrl" value="<%= exercise.gifUrl %>">
+
+            <label>Add to workout:
+                <select name="workoutId">
+                    <% workouts.forEach(function (workout) { %>
+                        <option value="<%= workout._id %>"><%= workout.name %></option>
+                    <% }); %>
+                </select>
+            </label>
+            <input type="submit" value="Add">
+        </form>
+    <% } %>
+
+    <% if (exercise.instructions && exercise.instructions.length > 0) { %>
+        <h2>Instructions</h2>
+        <ol>
+            <% exercise.instructions.forEach(function (step) { %>
+                <li><%= step %></li>
+            <% }); %>
+        </ol>
+    <% } %>
+<% } %>
+
+<br>
+<a href="/exercises/search">Back to search</a>
+
+<%- include("partials/footer") %>

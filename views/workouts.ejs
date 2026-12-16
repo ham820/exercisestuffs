@@ -1,0 +1,29 @@
+<%- include("partials/header") %>
+
+<h1>My Workouts</h1>
+
+<a href="/workouts/new">New Workout</a>
+<br>
+<br>
+
+<% if (workouts.length === 0) { %>
+    <p>No workouts yet.</p>
+<% } else { %>
+    <table border="1">
+        <tr><th>Name</th><th>Description</th><th>Exercises</th><th></th></tr>
+        <% workouts.forEach(function (workout) { %>
+            <tr>
+                <td><a href="/workouts/<%= workout._id %>"><%= workout.name %></a></td>
+                <td><%= workout.description %></td>
+                <td><%= workout.exercises.length %></td>
+                <td>
+                    <form action="/workouts/<%= workout._id %>/delete" method="post" onsubmit="return confirm('Delete this workout?');">
+                        <input type="submit" value="Delete">
+                    </form>
+                </td>
+            </tr>
+        <% }); %>
+    </table>
+<% } %>
+
+<%- include("partials/footer") %>

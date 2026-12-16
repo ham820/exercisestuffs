@@ -1,0 +1,56 @@
+<%- include("partials/header") %>
+
+<h1>Search Exercises</h1>
+
+<form action="/exercises/results" method="get" autocomplete="off">
+    <fieldset>
+        <label>Search: <input type="text" id="searchBox" name="q" value="<%= query %>"></label>
+        <label>By:
+            <select name="type">
+                <option value="name" <%= type === "name" ? "selected" : "" %>>Name</option>
+                <option value="bodyPart" <%= type === "bodyPart" ? "selected" : "" %>>Body Part</option>
+                <option value="target" <%= type === "target" ? "selected" : "" %>>Target Muscle</option>
+                <option value="equipment" <%= type === "equipment" ? "selected" : "" %>>Equipment</option>
+            </select>
+        </label>
+        <input type="submit" value="Search">
+        <div id="suggestions"></div>
+    </fieldset>
+</form>
+
+<% if (bodyParts.length > 0) { %>
+    <p>
+        <strong>Body parts:</strong>
+        <% bodyParts.forEach(function (part) { %>
+            <a href="/exercises/results?q=<%= encodeURIComponent(part) %>&type=bodyPart"><%= part %></a>
+        <% }); %>
+    </p>
+<% } %>
+
+<% if (errorMsg !== "") { %>
+    <p class="error"><%= errorMsg %></p>
+<% } %>
+
+<% if (results !== null) { %>
+    <% if (results.length === 0) { %>
+        <p>No exercises found for "<%= query %>".</p>
+    <% } else { %>
+        <p>Found <%= results.length %> exercises for "<%= query %>"</p>
+        <table border="1">
+            <tr><th></th><th>Exercise</th><th>Body Part</th><th>Target</th><th>Equipment</th></tr>
+            <% results.forEach(function (curr) { %>
+                <tr>
+                    <td><img src="<%= curr.gifUrl %>" alt="<%= curr.name %>" width="80"></td>
+                    <td><a href="/exercises/detail/<%= curr.id %>"><%= curr.name %></a></td>
+                    <td><%= curr.bodyPart %></td>
+                    <td><%= curr.target %></td>
+                    <td><%= curr.equipment %></td>
+                </tr>
+            <% }); %>
+        </table>
+    <% } %>
+<% } %>
+
+<script src="/search.js"></script>
+
+<%- include("partials/footer") %>

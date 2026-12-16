@@ -1,0 +1,69 @@
+/* styles for gym planner */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+body {
+  font-family: "Roboto", sans-serif;
+  font-size: 1rem;
+  background-color: #1a1a1a;
+  color: white;
+  margin: 0;
+}
+
+a {
+  color: lightblue;
+}
+
+#navbar {
+  background-color: yellow;
+  padding: 0.8rem 1.2rem;
+}
+
+#navbar strong {
+  color: black;
+  font-size: 1.3rem;
+  margin-right: 1.5rem;
+}
+
+#navbar a {
+  color: black;
+  margin-right: 1rem;
+}
+
+#main {
+  max-width: 60rem;
+  padding: 1rem 1.2rem;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: yellow;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+th,
+td {
+  padding: 0.3rem 0.6rem;
+}
+
+.error {
+  color: red;
+}
+
+.message {
+  color: lightgreen;
+}
+
+#footer {
+  font-size: 0.9rem;
+  color: gray;
+  padding: 0 1.2rem;
+}
+
+fieldset {
+  border: 0.1rem solid gray;
+  padding: 0.8rem;
+}

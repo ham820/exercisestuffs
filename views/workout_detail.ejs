@@ -1,0 +1,36 @@
+<%- include("partials/header") %>
+
+<h1><%= workout.name %></h1>
+
+<p><%= workout.description %></p>
+
+<a href="/exercises/search">Add exercises</a>
+<br>
+<br>
+
+<% if (workout.exercises.length === 0) { %>
+    <p>No exercises in this workout yet.</p>
+<% } else { %>
+    <table border="1">
+        <tr><th></th><th>Exercise</th><th>Body Part</th><th>Target</th><th>Equipment</th><th></th></tr>
+        <% workout.exercises.forEach(function (curr) { %>
+            <tr>
+                <td><img src="<%= curr.gifUrl %>" alt="<%= curr.name %>" width="80"></td>
+                <td><a href="/exercises/detail/<%= curr.exerciseId %>"><%= curr.name %></a></td>
+                <td><%= curr.bodyPart %></td>
+                <td><%= curr.target %></td>
+                <td><%= curr.equipment %></td>
+                <td>
+                    <form action="/workouts/<%= workout._id %>/removeExercise" method="post" onsubmit="return confirm('Remove this exercise?');">
+                        <input type="hidden" name="exerciseId" value="<%= curr.exerciseId %>">
+                        <input type="submit" value="Remove">
+                    </form>
+                </td>
+            </tr>
+        <% }); %>
+    </table>
+<% } %>
+<br>
+<a href="/workouts">Back</a>
+
+<%- include("partials/footer") %>
